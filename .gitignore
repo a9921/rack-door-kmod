@@ -11,6 +11,11 @@
 Module.symvers
 modules.order
 .tmp_versions/
+__pycache__/
+*.pyc
+.pytest_cache/
+# 實驗用草稿，不進 repo
+tests/try_gpio.py
 
 # 編輯器
 .vscode/
