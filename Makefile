@@ -21,7 +21,7 @@ install: all
 	@echo "已安裝到 $(EXTRADIR)/$(MODULE).ko"
 
 # 重新載入：rmmod 會觸發 BindsTo 停掉 service，modprobe 後 udev 會自動拉回
-reload: install
+reload:
 	-sudo rmmod $(MODULE)
 	sudo modprobe $(MODULE)
 	@sleep 2
@@ -37,7 +37,7 @@ uninstall:
 # 常用指令備忘：
 #   make                          編譯，產生 rack_door.ko
 #   make install                  編譯並安裝到 /lib/modules/.../extra/
-#   make reload                   編譯、安裝、重新載入（service 會自動重啟）
+#   make reload                   重新載入已安裝的模組（不編譯；service 會自動重啟）
 #   sudo dmesg -w                 即時監看核心日誌，Ctrl+C 離開
 #   lsmod | grep rack_door        確認已載入
 #   cat /proc/interrupts | grep rack_door    看中斷被觸發幾次
